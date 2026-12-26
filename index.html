@@ -1,14 +1,11 @@
 <!DOCTYPE html><html lang="en"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- TODO: Set the document title to the name of your application -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <title>coupon $ win</title>
     <meta name="description" content="A web application for building and managing Rand structure data with a modern interface.">
     <meta name="author" content="Lovable">
 
-    <!-- TODO: Update og:title to match your application name -->
-    
-    
     <meta property="og:type" content="website">
     <meta property="og:image" content="images/id-preview-d68015ee--6942ea8a-3462-46ec-8ff8-15fba40fe2d2.lovable.app-1771553439075.png">
 
@@ -16,50 +13,111 @@
     <meta name="twitter:site" content="@Lovable">
     <meta name="twitter:image" content="images/id-preview-d68015ee--6942ea8a-3462-46ec-8ff8-15fba40fe2d2.lovable.app-1771553439075.png">
 
-
-
-    
-  
-  
-  
-  
-  
-  
-  
-  <meta property="og:title" content="coupon $ win">
-  <meta name="twitter:title" content="coupon $ win">
-  <meta property="og:description" content="A web application for building and managing Rand structure data with a modern interface.">
-  <meta name="twitter:description" content="A web application for building and managing Rand structure data with a modern interface.">
-    <link rel="preload" href="https://scripts.converteai.net/74cb0359-173f-4295-942b-5abf54a9d36e/players/6ae3551cebdc3a65cbb0d1d4/v4/player.js" as="script">
-    <link rel="preload" href="https://cdn.converteai.net/74cb0359-173f-4295-942b-5abf54a9d36e/6ae3551cebdc3a65cbb0d1d4/main.m3u8" as="fetch">
-    <link rel="dns-prefetch" href="https://cdn.converteai.net">
-    <link rel="dns-prefetch" href="https://scripts.converteai.net">
-    <link rel="dns-prefetch" href="https://images.converteai.net">
-    <link rel="dns-prefetch" href="https://api.vturb.com.br">
-    <script defer src="js/index-C-pK770a.js?v=3"></script>
+    <meta property="og:title" content="coupon $ win">
+    <meta name="twitter:title" content="coupon $ win">
+    <meta property="og:description" content="A web application for building and managing Rand structure data with a modern interface.">
+    <meta name="twitter:description" content="A web application for building and managing Rand structure data with a modern interface.">
     <link rel="stylesheet" href="css/index-rzlTkbBa.css">
-    <script defer="" src="js/~flock.js" data-proxy-url="/~api/analytics"></script>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1426381909067768');
-    fbq('track', 'PageView');
-    </script>
-    <noscript>
-      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1426381909067768&ev=PageView&noscript=1" />
-    </noscript>
-    <!-- End Meta Pixel Code -->
   </head>
 
   <body>
     <div id="root"></div>
-  
 
+    <!-- Pre-bundle Age Verification Gate (18+) -->
+    <div id="age-gate" class="fixed inset-0 z-50 bg-foreground/70 flex items-center justify-center px-4">
+      <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-xl">
+        <div class="flex justify-center mb-4">
+          <div class="w-20 h-20 rounded-full bg-primary flex items-center justify-center ring-8 ring-yellow-light">
+            <span class="font-black text-2xl text-primary-foreground">18+</span>
+          </div>
+        </div>
+        <h2 class="text-center font-black text-2xl text-foreground mb-3">Age Verification</h2>
+        <p class="text-center text-sm text-muted-foreground mb-3">
+          This site is restricted to adults. By continuing, you confirm that you are
+          <strong class="text-foreground">18 years of age or older</strong>
+          and legally allowed to participate in promotional activities in your country.
+        </p>
+        <p class="text-center text-xs text-muted-foreground mb-5">
+          Play responsibly. Rewards are subject to our terms of use.
+        </p>
+        <button id="age-gate-accept" type="button" class="btn-success mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          I AM 18 OR OLDER — ENTER
+        </button>
+        <button id="age-gate-exit" type="button" class="w-full bg-muted text-muted-foreground font-semibold rounded-full py-3 text-sm">
+          I am under 18 — Exit
+        </button>
+        <p id="age-gate-error" class="text-center text-xs text-muted-foreground mt-3 hidden">
+          Could not load the page. Please try again.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var gate = document.getElementById('age-gate');
+        var acceptBtn = document.getElementById('age-gate-accept');
+        var exitBtn = document.getElementById('age-gate-exit');
+        var errorMsg = document.getElementById('age-gate-error');
+        var loaded = false;
+        var acceptDefaultHtml = acceptBtn.innerHTML;
+
+        function addLink(rel, href, as) {
+          var link = document.createElement('link');
+          link.rel = rel;
+          link.href = href;
+          if (as) link.as = as;
+          document.head.appendChild(link);
+        }
+
+        function loadAnalytics() {
+          var analytics = document.createElement('script');
+          analytics.src = 'js/~flock.js';
+          analytics.async = false;
+          analytics.setAttribute('data-proxy-url', '/~api/analytics');
+          document.body.appendChild(analytics);
+        }
+
+        function loadAppBundle() {
+          if (loaded) return;
+          loaded = true;
+
+          acceptBtn.disabled = true;
+          errorMsg.classList.add('hidden');
+          acceptBtn.textContent = 'Loading…';
+
+          document.cookie = "age_verified=1; path=/; max-age=86400; SameSite=Lax";
+
+          addLink('dns-prefetch', 'https://cdn.converteai.net');
+          addLink('dns-prefetch', 'https://scripts.converteai.net');
+          addLink('dns-prefetch', 'https://images.converteai.net');
+          addLink('dns-prefetch', 'https://api.vturb.com.br');
+          addLink('preload', 'https://scripts.converteai.net/a7076c95-7d37-4c7e-b378-edc39a599baa/players/6b2ecca760b2438b0baa8b0e/v4/player.js', 'script');
+
+          var bundle = document.createElement('script');
+          bundle.src = 'js/index-C-pK770a.js?v=5';
+          bundle.async = false;
+          bundle.onload = function () {
+            window.__AGE_VERIFIED__ = true;
+            loadAnalytics();
+            if (gate && gate.parentNode) {
+              gate.parentNode.removeChild(gate);
+            }
+          };
+          bundle.onerror = function () {
+            loaded = false;
+            window.__AGE_VERIFIED__ = false;
+            acceptBtn.disabled = false;
+            acceptBtn.innerHTML = acceptDefaultHtml;
+            errorMsg.classList.remove('hidden');
+          };
+          document.body.appendChild(bundle);
+        }
+
+        acceptBtn.addEventListener('click', loadAppBundle);
+        exitBtn.addEventListener('click', function () {
+          window.location.replace('about:blank');
+        });
+      })();
+    </script>
 </body></html>
